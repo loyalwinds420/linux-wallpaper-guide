@@ -4,8 +4,8 @@ Set still, video and Wallpaper Engine wallpapers on Linux with [Waypaper](https:
 
 ## Contents
 
-- [How it works](#how-it-works)
-- [What works where](#what-works-where)
+- [Overview](#overview)
+- [Desktop support](#desktop-support)
 - [Install](#install)
 - [Using Waypaper](#using-waypaper)
 - [Backends](#backends)
@@ -21,18 +21,18 @@ Set still, video and Wallpaper Engine wallpapers on Linux with [Waypaper](https:
 - [Tested status](#tested-status)
 - [Sources](#sources)
 
-## How it works
+## Overview
 
-Waypaper is the picker: it shows your images and remembers your choice. A **backend** draws the wallpaper. You need both, unless your desktop draws its own background, in which case a short script hands the image to the desktop.
+You pick images in Waypaper, and a **backend** draws them. Install both. On GNOME, KDE and other full desktops, you use a short script in place of a backend.
 
-Two things decide which backend you can use:
+To choose a backend, check your session type and desktop:
 
 ```bash
 echo $XDG_SESSION_TYPE      # wayland or x11
 echo $XDG_CURRENT_DESKTOP   # your desktop or compositor
 ```
 
-## What works where
+## Desktop support
 
 | Desktop | Still images | Video | Wallpaper Engine |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Run `waypaper`, choose a folder, choose a backend, and click an image. Press `?`
 
 ### Command line
 
-| Command | What it does |
+| Command | Result |
 |---|---|
 | `waypaper --restore` | Sets your last wallpaper |
 | `waypaper --random` | Sets a random one |
@@ -96,7 +96,7 @@ Run `waypaper`, choose a folder, choose a backend, and click an image. Press `?`
 
 ### Config file
 
-Waypaper writes `~/.config/waypaper/config.ini` on first run.
+Run Waypaper once to create `~/.config/waypaper/config.ini`.
 
 ```ini
 [Settings]
@@ -105,7 +105,7 @@ backend = awww
 post_command =
 ```
 
-`post_command` runs after each change and accepts `$wallpaper` and `$monitor`. People use it to reload colour themes, and this guide uses it for full desktops.
+Put a command in `post_command` to run it after each change. It accepts `$wallpaper` and `$monitor`. You can reload colour themes with it, or set up a full desktop as shown below.
 
 ## Backends
 
@@ -152,7 +152,7 @@ wallpaper {
 }
 ```
 
-Leave `monitor` empty for a fallback. Old guides use `preload` lines, which may not work on your version.
+Leave `monitor` empty for a fallback. Skip the `preload` lines from old guides if your version rejects them.
 
 ### feh (X11)
 
@@ -162,7 +162,7 @@ feh --bg-fill ~/Pictures/a.jpg
 
 ## Full desktop environments
 
-GNOME, KDE Plasma, XFCE and similar desktops draw their own background, which hides what most backends draw. Use Waypaper as the picker and let the desktop apply the image.
+GNOME, KDE Plasma, XFCE and similar desktops draw their own background over most backends. Pick the image in Waypaper and have your desktop apply it.
 
 From the root of this repo:
 
@@ -178,7 +178,7 @@ backend = none
 post_command = ~/.local/bin/set-wallpaper.sh $wallpaper
 ```
 
-The script calls `gsettings` (GNOME, Budgie, Cinnamon, MATE), `plasma-apply-wallpaperimage` (KDE), `xfconf-query` (XFCE) or `pcmanfm-qt` (LXQt). It handles still images. Details: [docs/desktops.md](docs/desktops.md).
+The script calls `gsettings` (GNOME, Budgie, Cinnamon, MATE), `plasma-apply-wallpaperimage` (KDE), `xfconf-query` (XFCE) or `pcmanfm-qt` (LXQt). Use it for still images. Details: [docs/desktops.md](docs/desktops.md).
 
 ## Video wallpapers
 
@@ -190,7 +190,7 @@ mpvpaper -o "no-audio loop" HDMI-A-1 ~/Videos/clip.mp4
 mpvpaper -p -o "no-audio loop" '*' ~/Videos/clip.mp4   # all screens, pause when hidden
 ```
 
-Waypaper needs `socat` for this backend. Auto-pause depends on the compositor, so check your CPU use.
+Install `socat` for Waypaper's mpvpaper backend. Auto-pause support varies by compositor, so check your CPU use.
 
 ### GNOME
 
@@ -207,17 +207,17 @@ Then run `cd gnome-ext-hanabi && make install`, log out and in, and enable the e
 
 ### KDE Plasma 6
 
-Install [Smart Video Wallpaper Reborn](https://github.com/luisbocanegra/plasma-smart-video-wallpaper-reborn) and select it in your desktop's wallpaper settings. Its authors report crashes on some AMD GPUs, so read the recovery steps in their README first.
+Install [Smart Video Wallpaper Reborn](https://github.com/luisbocanegra/plasma-smart-video-wallpaper-reborn) and select it in your desktop's wallpaper settings. Its authors report crashes on some AMD GPUs. Read the recovery steps in their README before you install it.
 
 ## Wallpaper Engine
 
-[linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine) renders Wallpaper Engine backgrounds natively. It is not an emulator. You need Wallpaper Engine installed through Steam for its assets. Some wallpapers look different or fail.
+[linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine) is a Linux program that renders Wallpaper Engine backgrounds without emulation. Install Wallpaper Engine through Steam to get its assets. Expect some wallpapers to look different or fail.
 
 ```bash
 paru -S linux-wallpaperengine-git
 ```
 
-Workshop downloads land in `~/.steam/root/steamapps/workshop/content/431960/`. Each folder name is an ID.
+Find your Workshop downloads in `~/.steam/root/steamapps/workshop/content/431960/`. Each folder name is an ID.
 
 ```bash
 linux-wallpaperengine <ID>                                   # preview in a window
@@ -231,18 +231,18 @@ linux-wallpaperengine --screen-root eDP-1 --bg <ID1> \
 | `--fps 30` | Limits frame rate |
 | `--silent` | Mutes audio |
 | `--volume <value>` | Sets volume |
-| `--scaling fill` | Controls how it fits the screen |
+| `--scaling fill` | Fits it to the screen |
 | `--disable-mouse` | Ignores the mouse |
 | `--disable-parallax` | Turns off parallax |
 | `--list-properties <ID>` | Shows a wallpaper's settings |
 | `--set-property name=value` | Changes one |
-| `--screenshot file.png` | Saves a frame, handy for colour tools |
+| `--screenshot file.png` | Saves a frame, for colour tools |
 
 GNOME, KDE and third-party forks: [docs/wallpaper-engine.md](docs/wallpaper-engine.md).
 
 ## Windows wallpaper apps
 
-Wine and Proton can start many Windows programs, but placing one behind a Linux desktop is a separate problem. This guide has no tested method. Prefer the native options above. See [docs/windows-apps.md](docs/windows-apps.md).
+You can start many Windows programs with Wine or Proton, but we have no tested way to put one behind a Linux desktop. Use the Linux options above. See [docs/windows-apps.md](docs/windows-apps.md).
 
 ## Start at login
 
@@ -255,14 +255,14 @@ Wine and Proton can start many Windows programs, but placing one behind a Linux 
 
 ```lua
 hl.on("hyprland.start", function()
-    hl.exec_cmd("awww-daemon")   -- only for the awww backend
+    hl.exec_cmd("awww-daemon")   -- for the awww backend
     hl.exec_cmd("waypaper --restore")
 end)
 ```
 
 ## Change wallpapers on a timer
 
-The easiest way is the slideshow panel in Waypaper's options menu. `waypaper --restore` resumes it after a reboot.
+Open the slideshow panel from Waypaper's options menu. Add `waypaper --restore` at login to resume it after a reboot.
 
 For a systemd timer, create `~/.config/systemd/user/waypaper.service`:
 
@@ -309,11 +309,11 @@ swaymsg -t get_outputs    # Sway
 xrandr                    # X11
 ```
 
-Choose a monitor in Waypaper or pass `--monitor`. The KDE method in the script applies one image to all screens.
+Choose a monitor in Waypaper or pass `--monitor`. On KDE, the script applies one image to all screens.
 
 ## Performance and battery
 
-- A still image costs the least.
+- Use a still image for the lowest load.
 - Limit Wallpaper Engine with `--fps 30`.
 - Mute video you do not need to hear.
 - Use `mpvpaper -p` to pause hidden video, and confirm it works on your compositor.
@@ -334,11 +334,11 @@ More: [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Tested status
 
-The maintainer runs linux-wallpaperengine on CachyOS with Hyprland. The other instructions come from the sources below and have not been tested on real hardware here. The script was checked with stand-in commands. Reports and pull requests are welcome: include distro, desktop, session type, GPU and terminal output.
+I run linux-wallpaperengine on CachyOS with Hyprland. I took the other instructions from the sources below and haven't tested them on real hardware. The script has passed a test with stand-in commands only. Send reports and pull requests, and include distro, desktop, session type, GPU and terminal output.
 
 ## Sources
 
-Checked December 2026. Projects change, so prefer their own pages if this guide disagrees.
+I checked these in December 2026. If this guide disagrees with a project's own page, follow that page.
 
 - Waypaper: [README](https://github.com/anufrievroman/waypaper), [usage](https://anufrievroman.gitbook.io/waypaper/usage), [configuration](https://anufrievroman.gitbook.io/waypaper/configuration), [troubleshooting](https://anufrievroman.gitbook.io/waypaper/troubleshooting)
 - [awww](https://codeberg.org/LGFae/awww)
@@ -351,7 +351,7 @@ Checked December 2026. Projects change, so prefer their own pages if this guide 
 
 ## Wallpapers and ownership
 
-This repo contains no wallpapers. Workshop items and artwork belong to their creators, so link to them instead of uploading them.
+I don't host wallpapers here. Creators own their Workshop items and artwork, so link to their pages and don't upload copies.
 
 ## Licence
 
