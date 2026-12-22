@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Restore wallpaper
+Exec=waypaper --restore
+NoDisplay=true
