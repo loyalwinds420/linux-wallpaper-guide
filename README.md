@@ -334,11 +334,11 @@ More: [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Tested status
 
-I run linux-wallpaperengine on CachyOS with Hyprland. I took the other instructions from the sources below and haven't tested them on real hardware. The script has passed a test with stand-in commands only. Send reports and pull requests, and include distro, desktop, session type, GPU and terminal output.
+I run linux-wallpaperengine on Arch with XFCE. I took the other instructions from the sources below and haven't tested them on real hardware. The script has passed a test with stand-in commands only. Send reports and pull requests, and include distro, desktop, session type, GPU and terminal output.
 
 ## Sources
 
-I checked these in December 2026. If this guide disagrees with a project's own page, follow that page.
+These were last checked in December 2026. If this guide disagrees with a project's own page, follow that page.
 
 - Waypaper: [README](https://github.com/anufrievroman/waypaper), [usage](https://anufrievroman.gitbook.io/waypaper/usage), [configuration](https://anufrievroman.gitbook.io/waypaper/configuration), [troubleshooting](https://anufrievroman.gitbook.io/waypaper/troubleshooting)
 - [awww](https://codeberg.org/LGFae/awww)
