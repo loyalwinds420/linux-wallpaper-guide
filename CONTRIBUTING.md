@@ -14,7 +14,3 @@ Open an issue with the output of `./scripts/check-setup.sh`, the steps you follo
 4. Add people to [CREDITS.md](CREDITS.md) when you use their work.
 5. Say what you tested and on which system.
 6. Open a pull request.
-
-## Style
-
-Short sentences, active voice, commands you can copy. This guide follows the stop-slop writing rules by Hardik Pandya.
