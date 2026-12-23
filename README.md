@@ -2,6 +2,22 @@
 
 Set still, video and Wallpaper Engine wallpapers on Linux with [Waypaper](https://github.com/anufrievroman/waypaper), on Hyprland, Sway, GNOME, KDE Plasma, XFCE and more.
 
+## Guides
+
+| Page | Inside |
+|---|---|
+| [Install](docs/install.md) | Every install route, checks, uninstall |
+| [Desktops](docs/desktops.md) | GNOME, KDE, XFCE and others |
+| [Waypaper in depth](docs/waypaper.md) | Keys, flags, config, hooks, slideshow |
+| [Backends](docs/backends.md) | Comparison and commands |
+| [Video](docs/video.md) | mpvpaper, Hanabi, Plasma plugin |
+| [Wallpaper Engine](docs/wallpaper-engine.md) | Options, KDE plugin, other projects |
+| [Other tools](docs/other-tools.md) | Alternative pickers and theming |
+| [Finding wallpapers](docs/finding-wallpapers.md) | Sites and licences |
+| [Troubleshooting](docs/troubleshooting.md) | Fixes by symptom and backend |
+| [FAQ](docs/faq.md) | Short answers |
+| [Windows apps](docs/windows-apps.md) | Experimental |
+
 ## Contents
 
 - [Overview](#overview)
@@ -19,7 +35,8 @@ Set still, video and Wallpaper Engine wallpapers on Linux with [Waypaper](https:
 - [Performance and battery](#performance-and-battery)
 - [Troubleshooting](#troubleshooting)
 - [Tested status](#tested-status)
-- [Sources](#sources)
+- [Credits and sources](#credits-and-sources)
+- [Contributing](#contributing)
 
 ## Overview
 
@@ -39,7 +56,7 @@ echo $XDG_CURRENT_DESKTOP   # your desktop or compositor
 | Hyprland | awww, swaybg, hyprpaper | mpvpaper | linux-wallpaperengine |
 | Sway, niri, river | awww, swaybg | mpvpaper | linux-wallpaperengine |
 | i3, bspwm, Openbox, dwm | feh, xwallpaper | mpv with xwinwrap | linux-wallpaperengine |
-| GNOME | script | Hanabi | community fork |
+| GNOME | script | Hanabi | Waywallen or a fork |
 | KDE Plasma | script | Smart Video Wallpaper Reborn | KDE plugin or fork |
 | XFCE, Cinnamon, MATE, LXQt | script | no recommendation yet | limited |
 | Budgie | script (least certain) | no recommendation yet | limited |
@@ -187,7 +204,7 @@ The script calls `gsettings` (GNOME, Budgie, Cinnamon, MATE), `plasma-apply-wall
 ```bash
 paru -S mpvpaper socat
 mpvpaper -o "no-audio loop" HDMI-A-1 ~/Videos/clip.mp4
-mpvpaper -p -o "no-audio loop" '*' ~/Videos/clip.mp4   # all screens, pause when hidden
+mpvpaper -p -o "no-audio loop" ALL ~/Videos/clip.mp4   # all screens, pause when hidden
 ```
 
 Install `socat` for Waypaper's mpvpaper backend. Auto-pause support varies by compositor, so check your CPU use.
@@ -242,7 +259,7 @@ GNOME, KDE and third-party forks: [docs/wallpaper-engine.md](docs/wallpaper-engi
 
 ## Windows wallpaper apps
 
-You can start many Windows programs with Wine or Proton, but we have no tested way to put one behind a Linux desktop. Use the Linux options above. See [docs/windows-apps.md](docs/windows-apps.md).
+You can start many Windows programs with Wine or Proton, but this guide has no tested way to put one behind a Linux desktop. Use the Linux options above. See [docs/windows-apps.md](docs/windows-apps.md).
 
 ## Start at login
 
@@ -330,24 +347,22 @@ Choose a monitor in Waypaper or pass `--monitor`. On KDE, the script applies one
 | Wallpaper Engine will not start | Check `linux-wallpaperengine` is on your `PATH`, then test in a window |
 | Layer-shell or "required interfaces" error | Your compositor does not support that backend |
 
-More: [docs/troubleshooting.md](docs/troubleshooting.md).
+Run `./scripts/check-setup.sh` to collect details for a bug report. More: [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Tested status
 
 I run linux-wallpaperengine on Arch with XFCE. I took the other instructions from the sources below and haven't tested them on real hardware. The script has passed a test with stand-in commands only. Send reports and pull requests, and include distro, desktop, session type, GPU and terminal output.
 
-## Sources
+## Credits and sources
 
-These were last checked in December 2026. If this guide disagrees with a project's own page, follow that page.
+Thank you to Roman Anufriev for Waypaper, Alexis Maiquez for linux-wallpaperengine, LGFae for awww, GhostNaN for mpvpaper, Jeff Shee for Hanabi, Luis Bocanegra for Smart Video Wallpaper Reborn and the many others this guide leans on.
 
-- Waypaper: [README](https://github.com/anufrievroman/waypaper), [usage](https://anufrievroman.gitbook.io/waypaper/usage), [configuration](https://anufrievroman.gitbook.io/waypaper/configuration), [troubleshooting](https://anufrievroman.gitbook.io/waypaper/troubleshooting)
-- [awww](https://codeberg.org/LGFae/awww)
-- [hyprpaper wiki](https://wiki.hypr.land/Hypr-Ecosystem/hyprpaper/)
-- [Hyprland autostart](https://wiki.hypr.land/Configuring/Basics/Autostart/)
-- [mpvpaper](https://github.com/GhostNaN/mpvpaper) and its [man page](https://manpages.opensuse.org/Tumbleweed/mpvpaper/mpvpaper.1.en.html)
-- [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine)
-- [Hanabi](https://github.com/jeffshee/gnome-ext-hanabi)
-- [Smart Video Wallpaper Reborn](https://store.kde.org/p/2139746)
+- [CREDITS.md](CREDITS.md): who made what, with licences
+- [SOURCES.md](SOURCES.md): every page behind the facts here
+
+## Contributing
+
+Test reports and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Wallpapers and ownership
 

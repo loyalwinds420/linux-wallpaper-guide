@@ -1,53 +1,74 @@
 # Install Waypaper
 
-Waypaper is the picker. A separate "backend" draws the wallpaper.
+Waypaper is the picker. A separate [backend](backends.md) draws the wallpaper, so install one of each.
 
-## Arch, CachyOS, EndeavourOS, Manjaro
+## Packages
+
+**Arch, CachyOS, EndeavourOS, Manjaro**
 
 ```bash
 paru -S waypaper      # or: yay -S waypaper
 ```
 
-## Fedora
+**Fedora** (third-party repository)
 
 ```bash
 sudo dnf copr enable lionheartp/Hyprland
 sudo dnf install waypaper
 ```
 
-This is a third-party repository.
+**NixOS:** add the `waypaper` package to your configuration.
 
-## NixOS
+## With pipx
 
-Add the `waypaper` package to your configuration.
-
-## Other distros (Debian, Ubuntu, Mint, openSUSE)
-
-Install `pipx` with your package manager, then:
+This route works on Debian, Ubuntu, Mint, openSUSE, Fedora and others. The Waypaper docs name it as the one officially maintained package.
 
 ```bash
 pipx install waypaper
 ```
 
-If the build fails on GTK bindings, install your distro's PyGObject package (`python3-gi` on Debian and Ubuntu) and run `pipx install --system-site-packages waypaper`.
+Install `pipx` from your package manager first. If the install or first run fails:
 
-On openSUSE, install `python313-pycairo-devel` and `python313-gobject-devel` first.
+| Problem | Fix |
+|---|---|
+| GTK or `gi` errors | Install `python3-gi`, `python3-gobject` or `python-gobject`, then `pipx install --system-site-packages waypaper` |
+| cairo errors | Install your distro's pycairo or cairo-gobject development package (Fedora: `cairo-gobject-devel`) |
+| openSUSE | Install `python313-pycairo-devel` and `python313-gobject-devel` first |
+
+## macOS
+
+```bash
+brew install gtk+3 pygobject3 pipx
+pipx install waypaper
+```
+
+## Dependencies
+
+PyGObject, `imageio`, `imageio-ffmpeg`, `screeninfo`, `platformdirs` and a backend (none needed with `backend = none`). The `mpvpaper` backend also needs `socat`.
+
+## Check it works
+
+```bash
+waypaper --version
+./scripts/check-setup.sh     # from the root of this repo
+```
 
 ## Restore your wallpaper at login
 
-GNOME, KDE, XFCE, Cinnamon, MATE, LXQt and Budgie:
+GNOME, KDE, XFCE, Cinnamon, MATE, LXQt and Budgie (from the root of this repo):
 
 ```bash
 mkdir -p ~/.config/autostart
 cp config/waypaper-restore.desktop ~/.config/autostart/
 ```
 
-If you installed with pipx and nothing happens at login, replace `waypaper` in that file with the full path from `which waypaper`.
+With pipx, if nothing happens at login, replace `waypaper` in that file with the full path from `which waypaper`.
 
 Hyprland 0.55 or newer (`~/.config/hypr/hyprland.lua`):
 
 ```lua
 hl.on("hyprland.start", function()
+    hl.exec_cmd("awww-daemon")   -- for the awww backend
     hl.exec_cmd("waypaper --restore")
 end)
 ```
@@ -56,4 +77,10 @@ Hyprland 0.54 or older (`hyprland.conf`): `exec-once = waypaper --restore`
 
 Sway or i3: `exec waypaper --restore`
 
-The awww backend needs `awww-daemon` running, so start it at login too.
+## Uninstall
+
+```bash
+paru -Rns waypaper      # or: pipx uninstall waypaper
+rm -f ~/.config/autostart/waypaper-restore.desktop ~/.local/bin/set-wallpaper.sh
+rm -r ~/.config/waypaper      # deletes your settings
+```

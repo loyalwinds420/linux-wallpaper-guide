@@ -45,4 +45,27 @@ Skip the script. Choose a backend in Waypaper:
 
 - GNOME: [Hanabi extension](https://github.com/jeffshee/gnome-ext-hanabi)
 - KDE Plasma 6: [Smart Video Wallpaper Reborn](https://github.com/luisbocanegra/plasma-smart-video-wallpaper-reborn). Its authors warn of crashes on some AMD GPUs, so read their README first.
-- XFCE, Cinnamon, MATE, LXQt: no option we can recommend yet.
+- XFCE, Cinnamon, MATE, LXQt: no recommendation yet.
+
+## By hand, without the script
+
+```bash
+# GNOME and Budgie
+gsettings set org.gnome.desktop.background picture-uri 'file:///home/you/a.jpg'
+gsettings set org.gnome.desktop.background picture-uri-dark 'file:///home/you/a.jpg'
+# Cinnamon
+gsettings set org.cinnamon.desktop.background picture-uri 'file:///home/you/a.jpg'
+# MATE
+gsettings set org.mate.background picture-filename '/home/you/a.jpg'
+# KDE Plasma
+plasma-apply-wallpaperimage ~/a.jpg
+# LXQt
+pcmanfm-qt --set-wallpaper="$HOME/a.jpg"
+# XFCE: list the properties, then set the one for your monitor
+xfconf-query -c xfce4-desktop -l | grep last-image
+xfconf-query -c xfce4-desktop -p PROPERTY -s "$HOME/a.jpg"
+```
+
+## More than stills
+
+For Wallpaper Engine content on these desktops, see [Wallpaper Engine](wallpaper-engine.md).
