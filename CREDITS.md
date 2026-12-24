@@ -42,6 +42,11 @@ Names come from each project's README, licence file and commit history, checked 
 - The GNOME documentation team, for the user help and the System Administration Guide.
 - The KDE community, for Plasma and its scripting guide. Dan Leinir Turthra Jensen wrote `plasma-apply-wallpaperimage` (LGPL-2.0-only).
 - The openSUSE Xfce packagers, for the Wayland monitor name patch.
+- Michael Webster and the Linux Mint team, for Cinnamon 6.8's per-monitor background daemon, which finally gives each screen its own wallpaper.
+- The MATE team, for keeping the GNOME 2 background tools alive, and KeremSoke for the per-monitor work in the 1.29 series.
+- Hong Jen Yee (PCMan), who started PCManFM, and `tsujan` and the LXQt team, who keep PCManFM-Qt's desktop and slideshow going.
+- Joshua Strobl, David Mohammed and the Buddies of Budgie, for carrying Budgie to Wayland. David wrote the swaybg background handling.
+- Ashley Wulber, Michael Aaron Murphy, Ian Douglas Scott and System76, for cosmic-bg and its readable config files. Ashley added the light and dark wallpapers.
 
 ## Other tools
 
@@ -58,6 +63,8 @@ Names come from each project's README, licence file and commit history, checked 
 - The Wallpaper Engine developers, and the Workshop artists whose work people enjoy on it.
 - Ken VanDine, for his guide to GNOME slideshow XML.
 - Misko_2083, mint4all and ToZ on the Xfce forum, for the `xfconf-query` scripts.
+- `TobiZog`, for Cinnamon Dynamic Wallpaper.
+- The Variety contributors, whose wallpaper script showed how to update COSMIC's files in place.
 - Gianluca Masci, for the per-monitor GNOME proof of concept.
 - Joerg Fischer, Nate Graham, Harald Sitter and Vlad Zahorodnii, for reporting and explaining KDE bug 511377.
 - DoctorX, Danny_Barron and Uncle_Spellbinder on the CachyOS forum, for spotting the Plasma 6.6 tiling change.

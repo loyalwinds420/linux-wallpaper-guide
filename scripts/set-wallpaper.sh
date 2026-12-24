@@ -31,6 +31,26 @@ case ${desktop^^} in
         done <<< "$props" ;;
     *LXQT*)
         pcmanfm-qt --set-wallpaper="$img" ;;
+    *COSMIC*)
+        # cosmic-bg 1.12 keeps one config per theme mode; older releases read
+        # the shared one. Point the "all displays" entry at the image in all
+        # three, keeping its other settings (fit, slideshow timer) if it exists.
+        esc=${img//\\/\\\\}
+        esc=${esc//\"/\\\"}
+        base=${XDG_CONFIG_HOME:-$HOME/.config}/cosmic
+        for id in com.system76.CosmicBackground.Dark com.system76.CosmicBackground.Light com.system76.CosmicBackground; do
+            dir=$base/$id/v1
+            mkdir -p "$dir"
+            if [[ -f $dir/all ]] && grep -q '^ *source: ' "$dir/all"; then
+                ESC=$esc awk '/^ *source: /{print "    source: Path(\"" ENVIRON["ESC"] "\"),"; next} {print}' \
+                    "$dir/all" > "$dir/all.tmp"
+            else
+                printf '(\n    output: "all",\n    source: Path("%s"),\n    rotation_frequency: 900,\n)\n' \
+                    "$esc" > "$dir/all.tmp"
+            fi
+            mv "$dir/all.tmp" "$dir/all"
+            printf 'true\n' > "$dir/same-on-all"
+        done ;;
     *)
         echo "Unsupported desktop: '$desktop'. Use a Waypaper backend instead." >&2
         exit 1 ;;
