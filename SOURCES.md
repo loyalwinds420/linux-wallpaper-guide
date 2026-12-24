@@ -30,3 +30,25 @@ This guide puts facts from these pages into its own words and copies no passages
 | [Variety](https://github.com/varietywalls/variety) | Features, status |
 | [matugen](https://github.com/InioX/matugen) | Theming command |
 | [pywal](https://github.com/dylanaraps/pywal) | Theming command |
+| [xfdesktop preferences](https://docs.xfce.org/xfce/xfdesktop/preferences) | XFCE Background tab, styles, slideshow, monitors |
+| [Xfce forum: xfconf-query wallpaper keys](https://forum.xfce.org/viewtopic.php?id=18567) | `last-image` paths, loop over every monitor |
+| [Xfce Wayland roadmap](https://wiki.xfce.org/releng/wayland_roadmap) | XFCE Wayland session |
+| [xfdesktop issue 350](https://gitlab.xfce.org/xfce/xfdesktop/-/issues/350) | Wayland monitor name workaround |
+| [openSUSE xfdesktop patch](https://build.opensuse.org/projects/X11:xfce/packages/xfdesktop/files/xfdesktop-wayland-get-proper-monitor-name.patch?expand=0) | Connector names on Wayland |
+| [GNOME Help: backgrounds](https://help.gnome.org/gnome-help/look-background.html) | GNOME Settings steps |
+| [GNOME admin guide: custom background](https://help.gnome.org/system-admin-guide/desktop-background.html) | dconf defaults and locks |
+| [GNOME admin guide: extra backgrounds](https://help.gnome.org/system-admin-guide/backgrounds-extra.html) | `gnome-background-properties` format |
+| [Opensource.com: GNOME slideshows](https://opensource.com/article/17/12/create-your-own-wallpaper-slideshow-gnome) | Slideshow XML |
+| [Variety multi-monitor FAQ](https://answers.launchpad.net/variety/+faq/2771) | No per-monitor wallpaper on GNOME |
+| [gnome-shell issue 7033](https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/7033) | Per-monitor feature request |
+| [Phoronix: per-monitor GNOME proof of concept](https://phoronix.com/news/PoC-Per-Background-GNOME) | Experimental per-monitor code |
+| [Hidamari](https://github.com/jeffshee/hidamari) | Features, install, NVIDIA limit |
+| [GNOME X11 session removal FAQ](https://blogs.gnome.org/alatiera/2025/06/23/x11-session-removal-faq/) | X11 off in GNOME 49 |
+| [gHacks: GNOME 50](https://www.ghacks.net/2026/03/20/gnome-50-releases-with-x11-session-support-removed-and-wayland/) | X11 removed in GNOME 50 |
+| [Plasma desktop scripting](https://develop.kde.org/docs/plasma/scripting/) | `evaluateScript`, `plasma-interactiveconsole` |
+| [Plasma 6.7 announcement](https://kde.org/announcements/plasma/6/6.7.0/) | Desktop and Wallpaper menu name |
+| [David Edmundson: last X11 release](https://planet.kde.org/david-edmundson-2026-06-02-ex-11-prepping-for-plasmas-last-x11-supported-release/) | No X11 session in Plasma 6.8 |
+| [KDE bug 511377](https://bugs.kde.org/show_bug.cgi?id=511377) | Light and dark variants from the command line |
+| [CachyOS forum: Plasma 6.6 tiling](https://discuss.cachyos.org/t/plasma-6-6-did-away-with-tiled-wallpaper-setting-wtf/23298) | Tiled positioning removed |
+| Arch packages: [xfdesktop](https://archlinux.org/packages/extra/x86_64/xfdesktop/), [gnome-shell](https://archlinux.org/packages/extra/x86_64/gnome-shell/), [variety](https://archlinux.org/packages/extra/any/variety/), [plasma-workspace](https://archlinux.org/packages/extra/x86_64/plasma-workspace/files/), [qt6-tools](https://archlinux.org/packages/extra/x86_64/qt6-tools/files/), [kconfig](https://archlinux.org/packages/extra/x86_64/kconfig/files/) | Versions and file names |
+| Source code: xfdesktop 4.18.1, gnome-shell 46.0, plasma-workspace 6.6.4, kscreenlocker 6.6.4 (Ubuntu source packages) | Property names, enum values, config keys, menu labels |

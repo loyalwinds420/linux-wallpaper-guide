@@ -34,6 +34,8 @@ This mode handles still images only. An animated GIF may show as a single frame.
 | LXQt | `pcmanfm-qt` | |
 | COSMIC | Not covered | Use Settings. |
 
+More on each desktop's own wallpaper settings: [XFCE](xfce.md), [GNOME](gnome.md), [KDE Plasma](kde.md).
+
 ## Compositors and window managers
 
 Skip the script. Choose a backend in Waypaper:

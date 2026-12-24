@@ -8,6 +8,9 @@ Set still, video and Wallpaper Engine wallpapers on Linux with [Waypaper](https:
 |---|---|
 | [Install](docs/install.md) | Every install route, checks, uninstall |
 | [Desktops](docs/desktops.md) | GNOME, KDE, XFCE and others |
+| [XFCE](docs/xfce.md) | Settings, xfconf-query, slideshow, monitors |
+| [GNOME](docs/gnome.md) | gsettings, slideshow XML, Hanabi, Hidamari |
+| [KDE Plasma](docs/kde.md) | Scripting, slideshow, per-monitor, lock screen |
 | [Waypaper in depth](docs/waypaper.md) | Keys, flags, config, hooks, slideshow |
 | [Backends](docs/backends.md) | Comparison and commands |
 | [Video](docs/video.md) | mpvpaper, Hanabi, Plasma plugin |
