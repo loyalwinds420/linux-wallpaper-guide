@@ -11,6 +11,11 @@ Set still, video and Wallpaper Engine wallpapers on Linux with [Waypaper](https:
 | [XFCE](docs/xfce.md) | Settings, xfconf-query, slideshow, monitors |
 | [GNOME](docs/gnome.md) | gsettings, slideshow XML, Hanabi, Hidamari |
 | [KDE Plasma](docs/kde.md) | Scripting, slideshow, per-monitor, lock screen |
+| [Cinnamon](docs/cinnamon.md) | Per-monitor list, slideshow, Cinnamon 6.8 changes |
+| [MATE](docs/mate.md) | gsettings, slideshow XML, Caja |
+| [LXQt](docs/lxqt.md) | pcmanfm-qt options, slideshow, settings file |
+| [Budgie](docs/budgie.md) | swaybg under the hood, lock screen |
+| [COSMIC](docs/cosmic.md) | Config files, light and dark, per-display |
 | [Waypaper in depth](docs/waypaper.md) | Keys, flags, config, hooks, slideshow |
 | [Backends](docs/backends.md) | Comparison and commands |
 | [Video](docs/video.md) | mpvpaper, Hanabi, Plasma plugin |
@@ -62,8 +67,8 @@ echo $XDG_CURRENT_DESKTOP   # your desktop or compositor
 | GNOME | script | Hanabi | Waywallen or a fork |
 | KDE Plasma | script | Smart Video Wallpaper Reborn | KDE plugin or fork |
 | XFCE, Cinnamon, MATE, LXQt | script | no recommendation yet | limited |
-| Budgie | script (least certain) | no recommendation yet | limited |
-| COSMIC | COSMIC Settings | not covered | not covered |
+| Budgie | script | no recommendation yet | limited |
+| COSMIC | script | Waywallen | Waywallen |
 
 ## Install
 
@@ -198,7 +203,7 @@ backend = none
 post_command = ~/.local/bin/set-wallpaper.sh $wallpaper
 ```
 
-The script calls `gsettings` (GNOME, Budgie, Cinnamon, MATE), `plasma-apply-wallpaperimage` (KDE), `xfconf-query` (XFCE) or `pcmanfm-qt` (LXQt). Use it for still images. Details: [docs/desktops.md](docs/desktops.md).
+The script calls `gsettings` (GNOME, Budgie, Cinnamon, MATE), `plasma-apply-wallpaperimage` (KDE), `xfconf-query` (XFCE) or `pcmanfm-qt` (LXQt), or writes COSMIC's config files. Use it for still images. Details: [docs/desktops.md](docs/desktops.md).
 
 ## Video wallpapers
 

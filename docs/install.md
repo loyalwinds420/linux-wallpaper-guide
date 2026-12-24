@@ -55,7 +55,7 @@ waypaper --version
 
 ## Restore your wallpaper at login
 
-GNOME, KDE, XFCE, Cinnamon, MATE, LXQt and Budgie (from the root of this repo):
+GNOME, KDE, XFCE, MATE, LXQt, Budgie and COSMIC (from the root of this repo). Skip this on Cinnamon, which restores its own wallpaper and ignores requests in the first seconds after login:
 
 ```bash
 mkdir -p ~/.config/autostart
